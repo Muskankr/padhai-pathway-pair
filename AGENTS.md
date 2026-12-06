@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep public learning pages in TanStack routes and shared navigation in the learning shell; this preserves direct links and route-specific metadata.
+- Keep generated learning content in IndexedDB and preferences in localStorage; the account-free learning library must be usable without internet.
+- AI adaptation uses the server-side gateway through a same-origin, input-validated streaming route; sample content is explicitly labeled and never presented as AI output.
+- Offline packs are self-contained HTML with escaped lesson content, vocabulary and quizzes; exported lessons must not depend on app hosting.
+- Register the generated PWA worker only through the guarded wrapper in published, non-preview contexts; editor previews must never be cached by an app worker.

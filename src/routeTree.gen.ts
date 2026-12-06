@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccessibilityRouteImport } from './routes/accessibility'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as PacksRouteImport } from './routes/packs'
+import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as TransformRouteImport } from './routes/transform'
+import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as LessonIdRouteImport } from './routes/lesson/$id'
+import { Route as ApiPublicTransformRouteImport } from './routes/api/public/transform'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessibilityRoute = AccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PacksRoute = PacksRouteImport.update({
+  id: '/packs',
+  path: '/packs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeRoute = PracticeRouteImport.update({
+  id: '/practice',
+  path: '/practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransformRoute = TransformRouteImport.update({
+  id: '/transform',
+  path: '/transform',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonIdRoute = LessonIdRouteImport.update({
+  id: '/lesson/$id',
+  path: '/lesson/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTransformRoute = ApiPublicTransformRouteImport.update({
+  id: '/api/public/transform',
+  path: '/api/public/transform',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/packs': typeof PacksRoute
+  '/practice': typeof PracticeRoute
+  '/transform': typeof TransformRoute
+  '/welcome': typeof WelcomeRoute
+  '/lesson/$id': typeof LessonIdRoute
+  '/api/public/transform': typeof ApiPublicTransformRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/packs': typeof PacksRoute
+  '/practice': typeof PracticeRoute
+  '/transform': typeof TransformRoute
+  '/welcome': typeof WelcomeRoute
+  '/lesson/$id': typeof LessonIdRoute
+  '/api/public/transform': typeof ApiPublicTransformRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/packs': typeof PacksRoute
+  '/practice': typeof PracticeRoute
+  '/transform': typeof TransformRoute
+  '/welcome': typeof WelcomeRoute
+  '/lesson/$id': typeof LessonIdRoute
+  '/api/public/transform': typeof ApiPublicTransformRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/accessibility'
+    | '/how-it-works'
+    | '/packs'
+    | '/practice'
+    | '/transform'
+    | '/welcome'
+    | '/lesson/$id'
+    | '/api/public/transform'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/accessibility'
+    | '/how-it-works'
+    | '/packs'
+    | '/practice'
+    | '/transform'
+    | '/welcome'
+    | '/lesson/$id'
+    | '/api/public/transform'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/accessibility'
+    | '/how-it-works'
+    | '/packs'
+    | '/practice'
+    | '/transform'
+    | '/welcome'
+    | '/lesson/$id'
+    | '/api/public/transform'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AccessibilityRoute: typeof AccessibilityRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  PacksRoute: typeof PacksRoute
+  PracticeRoute: typeof PracticeRoute
+  TransformRoute: typeof TransformRoute
+  WelcomeRoute: typeof WelcomeRoute
+  LessonIdRoute: typeof LessonIdRoute
+  ApiPublicTransformRoute: typeof ApiPublicTransformRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accessibility': {
+      id: '/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/packs': {
+      id: '/packs'
+      path: '/packs'
+      fullPath: '/packs'
+      preLoaderRoute: typeof PacksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice': {
+      id: '/practice'
+      path: '/practice'
+      fullPath: '/practice'
+      preLoaderRoute: typeof PracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transform': {
+      id: '/transform'
+      path: '/transform'
+      fullPath: '/transform'
+      preLoaderRoute: typeof TransformRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lesson/$id': {
+      id: '/lesson/$id'
+      path: '/lesson/$id'
+      fullPath: '/lesson/$id'
+      preLoaderRoute: typeof LessonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/transform': {
+      id: '/api/public/transform'
+      path: '/api/public/transform'
+      fullPath: '/api/public/transform'
+      preLoaderRoute: typeof ApiPublicTransformRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AccessibilityRoute: AccessibilityRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  PacksRoute: PacksRoute,
+  PracticeRoute: PracticeRoute,
+  TransformRoute: TransformRoute,
+  WelcomeRoute: WelcomeRoute,
+  LessonIdRoute: LessonIdRoute,
+  ApiPublicTransformRoute: ApiPublicTransformRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
