@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { AudioPlayer } from "@/components/learning/audio";
 import { sampleLesson } from "@/lib/sample";
 import { pageHead } from "@/lib/page-head";
-import plant from "@/assets/photosynthesis-plant.asset.json";
+import { SafeImage, PLANT_IMAGE } from "@/components/learning/safe-image";
 export const Route = createFileRoute("/welcome")({
   head: () => ({
     ...pageHead(
@@ -37,7 +37,7 @@ function Welcome() {
         </Link>
       </nav>
       <section className="intro-hero">
-        <img src={plant.url} alt="Green leaves of a young plant catching sunlight" />
+        <SafeImage src={PLANT_IMAGE} alt="Green leaves of a young plant catching sunlight" />
         <div className="intro-hero-content">
           <span className="section-kicker">PADHAIPATH · LEARNING FOR EVERYONE</span>
           <h1>Learning should speak your language.</h1>

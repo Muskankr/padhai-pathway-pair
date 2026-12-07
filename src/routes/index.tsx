@@ -21,7 +21,7 @@ import { Shell } from "@/components/learning/shell";
 import { useLearning } from "@/components/learning/provider";
 import { sampleLesson } from "@/lib/sample";
 import { pageHead } from "@/lib/page-head";
-import plant from "@/assets/photosynthesis-plant.asset.json";
+import { SafeImage, PLANT_IMAGE } from "@/components/learning/safe-image";
 export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead(
@@ -110,10 +110,15 @@ function Overview() {
                 </Button>
               </div>
               {current.source === "sample" ? (
-                <img
-                  src={plant.url}
+                <SafeImage
+                  src={PLANT_IMAGE}
                   className="continue-image"
                   alt="A green seedling catching sunlight on a desk"
+                  fallback={
+                    <div className="bg-secondary text-primary flex items-center justify-center">
+                      <Leaf size={48} strokeWidth={1.3} />
+                    </div>
+                  }
                 />
               ) : (
                 <div className="bg-secondary text-primary flex items-center justify-center">
@@ -171,7 +176,16 @@ function Overview() {
             ) : lessons.length ? (
               lessons.slice(0, 2).map((l) => (
                 <article key={l.id} className="item-card recent-card mb-3">
-                  <img className="recent-thumb" src={plant.url} alt="" />
+                  <SafeImage
+                    className="recent-thumb"
+                    src={PLANT_IMAGE}
+                    alt=""
+                    fallback={
+                      <div className="recent-thumb bg-secondary text-primary flex items-center justify-center shrink-0">
+                        <Leaf size={22} strokeWidth={1.5} />
+                      </div>
+                    }
+                  />
                   <div>
                     <h3>{l.title}</h3>
                     <div className="lesson-meta">

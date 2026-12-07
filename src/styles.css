@@ -1190,7 +1190,7 @@ textarea.field {
 
 @font-face {
   font-family: "OpenDyslexic";
-  src: url("/__l5e/assets-v1/e5d8167a-0725-4be7-8d84-83a6735b28a9/OpenDyslexic-Regular.otf")
+  src: url("/fonts/OpenDyslexic-Regular.otf")
     format("opentype");
   font-weight: 400 800;
   font-display: swap;

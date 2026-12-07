@@ -19,7 +19,7 @@ import { filterLessons } from "@/lib/lesson";
 import { savedSchema } from "@/lib/lesson-store";
 import { downloadLesson } from "@/lib/lesson-export";
 import { pageHead } from "@/lib/page-head";
-import plant from "@/assets/photosynthesis-plant.asset.json";
+import { SafeImage, PLANT_IMAGE } from "@/components/learning/safe-image";
 export const Route = createFileRoute("/packs")({
   head: () =>
     pageHead(
@@ -122,7 +122,15 @@ function Packs() {
           {filtered.map((l) => (
             <article key={l.id} className="item-card library-card">
               {l.id === "photosynthesis" || l.source === "sample" ? (
-                <img src={plant.url} alt="A green plant in sunlight" />
+                <SafeImage
+                  src={PLANT_IMAGE}
+                  alt="A green plant in sunlight"
+                  fallback={
+                    <div className="h-[170px] bg-secondary flex items-center justify-center">
+                      <Leaf size={48} className="text-primary" />
+                    </div>
+                  }
+                />
               ) : (
                 <div className="h-[170px] bg-secondary flex items-center justify-center">
                   <FolderOpen size={48} className="text-primary" />

@@ -35,3 +35,4 @@ use the editor.
 - AI adaptation uses the server-side gateway through a same-origin, input-validated streaming route; sample content is explicitly labeled and never presented as AI output.
 - Offline packs are self-contained HTML with escaped lesson content, vocabulary and quizzes; exported lessons must not depend on app hosting.
 - Register the generated PWA worker only through the guarded wrapper in published, non-preview contexts; editor previews must never be cached by an app worker.
+- Keep sample lesson images in `public/images` and fonts in `public/fonts`, referenced by absolute path and rendered through `SafeImage`; they must load on any host and never leave a broken image box.
