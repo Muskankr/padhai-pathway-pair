@@ -109,11 +109,17 @@ function Overview() {
                   </Link>
                 </Button>
               </div>
-              {current.source === "sample" ? <img
-                src={plant.url}
-                className="continue-image"
-                alt="A green seedling catching sunlight on a desk"
-              /> : <div className="bg-secondary text-primary flex items-center justify-center"><BookOpen size={48} strokeWidth={1.3}/></div>}
+              {current.source === "sample" ? (
+                <img
+                  src={plant.url}
+                  className="continue-image"
+                  alt="A green seedling catching sunlight on a desk"
+                />
+              ) : (
+                <div className="bg-secondary text-primary flex items-center justify-center">
+                  <BookOpen size={48} strokeWidth={1.3} />
+                </div>
+              )}
             </article>
           </section>
           <section>

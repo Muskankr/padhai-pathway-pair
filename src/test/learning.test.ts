@@ -7,9 +7,9 @@ import { adaptSample } from "@/lib/sample-adaptation";
 
 describe("Inclusive lesson rules", () => {
   it("changes sample explanations for Simple, Beginner-friendly and Standard levels", () => {
-    const simple = adaptSample(sampleLesson, {...defaultOptions, level: "Simple"});
-    const beginner = adaptSample(sampleLesson, {...defaultOptions, level: "Beginner-friendly"});
-    const standard = adaptSample(sampleLesson, {...defaultOptions, level: "Standard"});
+    const simple = adaptSample(sampleLesson, { ...defaultOptions, level: "Simple" });
+    const beginner = adaptSample(sampleLesson, { ...defaultOptions, level: "Beginner-friendly" });
+    const standard = adaptSample(sampleLesson, { ...defaultOptions, level: "Standard" });
     expect(simple.english).toBe(sampleLesson.english);
     expect(beginner.english).not.toBe(simple.english);
     expect(standard.english).not.toBe(beginner.english);
@@ -17,7 +17,7 @@ describe("Inclusive lesson rules", () => {
     expect(beginner.hindi).not.toBe(simple.hindi);
   });
   it("provides Hindi quiz answers when Hindi is selected", () => {
-    const lesson = adaptSample(sampleLesson, {...defaultOptions, language: "Hindi"});
+    const lesson = adaptSample(sampleLesson, { ...defaultOptions, language: "Hindi" });
     expect(lesson.quiz[0]?.options[1]).toBe("सूर्य का प्रकाश");
     expect(lesson.quiz[0]?.explanation).toContain("ग्लूकोज़");
   });
